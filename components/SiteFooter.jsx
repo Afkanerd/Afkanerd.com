@@ -25,7 +25,7 @@ export default function SiteFooter() {
           justifyContent="space-between"
         >
           <Typography variant="body2" fontWeight={600}>
-            {t("footer.copyright", "copyright © 2024 AFKANERD INFOTECH.")}
+            {t("footer.copyright", "copyright © 2026 AFKANERD INFOTECH.")}
           </Typography>
           <Stack direction="row" spacing={2} flexWrap="wrap" useFlexGap>
             <LanguageDropdown />
