@@ -110,7 +110,7 @@ export default function JobDetailsPage({ job }) {
               <MetaItem label="Type">{job.type}</MetaItem>
               {job.compensation && <MetaItem label="Compensation">{job.compensation}</MetaItem>}
               {job.start && <MetaItem label="Start">{job.start}</MetaItem>}
-              {job.deadline && <MetaItem label="Apply by">{job.deadline}</MetaItem>}
+              {job.deadline && <MetaItem label="Application deadline">{job.deadline}</MetaItem>}
               {job.stack && (
                 <MetaItem label="Stack" mono>
                   {job.stack}

@@ -7,13 +7,13 @@ export const openRoles = [
     slug: "frontend-developer-intern",
     title: "Frontend Developer Intern (Paid)",
     department: "Engineering",
-    location: "100% Remote",
+    location: "100% Remote (Cameroon)",
     type: "Paid Internship",
     listingMeta: "Remote · Paid Internship",
     stack: "JavaScript, React, Next.js, Git/GitHub",
     compensation: "100,000 FCFA / month",
     start: "January 2027",
-    deadline: null, // e.g. "31 December 2026"; hidden while null
+    deadline: "31 December 2026", // can be null
     applyEmail: "frontend-engineering@afkanerd.com",
     applySubject: "Frontend Developer Intern – [Your Name]",
     about: [
@@ -56,6 +56,8 @@ export const openRoles = [
         heading: "Eligibility",
         items: [
           "Available to start in January 2027 and committed to working through the year if you are retained.",
+          "Fluent in English, both written and spoken.",
+          "Willing to travel when needed.",
           "Open to all genders. Women are highly encouraged to apply.",
         ],
       },
