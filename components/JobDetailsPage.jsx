@@ -1,84 +1,131 @@
 "use client";
 
+import Link from "next/link";
 import { Box, Container, Stack, Typography, Grid, Button } from "@mui/material";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
-// Note: In a real app, you'd likely fetch this data via a slug parameter, 
-// but here is the hardcoded component structure ready for copy-pasting.
+const divider = {
+  border: "0",
+  borderTop: "1px solid rgba(255,255,255,0.1)",
+  margin: "1rem 0",
+};
 
-export default function JobDetailsPage() {
+const sectionTitleSx = { fontWeight: 600, mb: 2, letterSpacing: "-0.01em" };
+const bodySx = { color: "text.secondary", lineHeight: 1.7 };
+
+function ListItem({ item }) {
+  if (Array.isArray(item)) {
+    const [lead, rest] = item;
+    return (
+      <li>
+        <Box component="strong" sx={{ color: "#fff", fontWeight: 600 }}>
+          {lead}:
+        </Box>{" "}
+        {rest}
+      </li>
+    );
+  }
+  return <li>{item}</li>;
+}
+
+function BulletList({ items, spacing = 1.5 }) {
+  return (
+    <Stack
+      component="ul"
+      spacing={spacing}
+      sx={{ pl: 2, m: 0, color: "text.secondary", lineHeight: 1.6 }}
+    >
+      {items.map((item, i) => (
+        <ListItem key={i} item={item} />
+      ))}
+    </Stack>
+  );
+}
+
+function MetaItem({ label, children, mono }) {
+  return (
+    <Box>
+      <Typography variant="overline" sx={{ color: "text.secondary", fontWeight: 700 }}>
+        {label}
+      </Typography>
+      <Typography
+        variant={mono ? "body2" : "body1"}
+        sx={{
+          mt: 0.5,
+          fontWeight: mono ? 400 : 500,
+          ...(mono && { color: "text.secondary", fontFamily: "monospace", lineHeight: 1.6 }),
+        }}
+      >
+        {children}
+      </Typography>
+    </Box>
+  );
+}
+
+export default function JobDetailsPage({ job }) {
+  const mailto = `mailto:${job.applyEmail}?subject=${encodeURIComponent(job.applySubject)}`;
+
   return (
     <>
       <SiteHeader />
 
-      <Container maxWidth="md">
-        {/* Back navigation & Header */}
+      <Container maxWidth="lg">
         <Stack spacing={3} pt={16} pb={6}>
-          <Typography 
-            variant="body2" 
-            sx={{ 
-              color: "text.secondary", 
-              cursor: "pointer", 
+          <Typography
+            component={Link}
+            href="/careers"
+            variant="body2"
+            sx={{
+              color: "text.secondary",
               fontFamily: "monospace",
-              "&:hover": { color: "#fff" } 
+              textDecoration: "none",
+              width: "fit-content",
+              "&:hover": { color: "#fff" },
             }}
-            onClick={() => window.history.back()}
           >
-            &lt;-- Back to open roles
+            &lt;- Back to open roles
           </Typography>
 
-          <Typography 
-            variant="h1" 
-            sx={{ 
-              fontSize: { xs: "2.5rem", md: "3.5rem" }, 
-              fontWeight: 800, 
-              letterSpacing: "-0.03em", 
-              lineHeight: 1.1 
+          <Typography
+            variant="h1"
+            sx={{
+              fontSize: { xs: "2.5rem", md: "3.5rem" },
+              letterSpacing: "-0.03em",
+              lineHeight: 1.1,
             }}
           >
-            Senior Rust / Systems Engineer
+            {job.title}
           </Typography>
         </Stack>
 
-        <hr style={{ border: "0", borderTop: "1px solid rgba(255,255,255,0.1)", margin: "1rem 0" }} />
+        <hr style={divider} />
 
-        {/* Dynamic Split Layout */}
         <Grid container spacing={{ xs: 6, md: 8 }} py={4}>
-          
-          {/* Left Sidebar: Role Metadata */}
-          <Grid item xs={12} md={4}>
+          {/* Sidebar: role metadata */}
+          <Grid size={{xs: 12, md: 4}}>
             <Stack spacing={4} sx={{ position: { md: "sticky" }, top: "120px" }}>
-              <Box>
-                <Typography variant="overline" sx={{ color: "text.secondary", fontWeight: 700 }}>Department</Typography>
-                <Typography variant="body1" sx={{ mt: 0.5, fontWeight: 500 }}>Engineering</Typography>
-              </Box>
+              <MetaItem label="Department">{job.department}</MetaItem>
+              <MetaItem label="Location">{job.location}</MetaItem>
+              <MetaItem label="Type">{job.type}</MetaItem>
+              {job.compensation && <MetaItem label="Compensation">{job.compensation}</MetaItem>}
+              {job.start && <MetaItem label="Start">{job.start}</MetaItem>}
+              {job.deadline && <MetaItem label="Application deadline">{job.deadline}</MetaItem>}
+              {job.stack && (
+                <MetaItem label="Stack" mono>
+                  {job.stack}
+                </MetaItem>
+              )}
 
-              <Box>
-                <Typography variant="overline" sx={{ color: "text.secondary", fontWeight: 700 }}>Location</Typography>
-                <Typography variant="body1" sx={{ mt: 0.5, fontWeight: 500 }}>100% Remote (Africa / Europe)</Typography>
-              </Box>
-
-              <Box>
-                <Typography variant="overline" sx={{ color: "text.secondary", fontWeight: 700 }}>Type</Typography>
-                <Typography variant="body1" sx={{ mt: 0.5, fontWeight: 500 }}>Full-Time / Async</Typography>
-              </Box>
-
-              <Box>
-                <Typography variant="overline" sx={{ color: "text.secondary", fontWeight: 700 }}>Our Stack</Typography>
-                <Typography variant="body2" sx={{ mt: 0.5, color: "text.secondary", fontFamily: "monospace", lineHeight: 1.6 }}>
-                  Rust, Go, TypeScript, WebRTC, Linux, Docker, Matrix/P2P protocols
-                </Typography>
-              </Box>
-
-              <Button 
-                variant="contained" 
-                href="mailto:career@afkanerd.com?subject=Application: Senior Rust / Systems Engineer"
-                sx={{ 
-                  textTransform: "none", 
-                  backgroundColor: "#fff", 
+              <Button
+                variant="contained"
+                href={mailto}
+                sx={{
+                  textTransform: "none",
+                  backgroundColor: "#fff",
                   color: "#000",
                   fontWeight: 600,
-                  "&:hover": { backgroundColor: "rgba(255,255,255,0.9)" }
+                  "&:hover": { backgroundColor: "rgba(255,255,255,0.9)" },
                 }}
               >
                 Apply via Email
@@ -86,91 +133,135 @@ export default function JobDetailsPage() {
             </Stack>
           </Grid>
 
-          {/* Right Core Content: Role Description & Breakdown */}
-          <Grid item xs={12} md={8}>
-            <Stack spacing={5}>
-              
-              {/* Context */}
+          {/* Main content */}
+          <Grid size={{xs: 12, md: 8}}>
+            <Stack spacing={12}>
               <Box>
-                <Typography variant="h5" sx={{ fontWeight: 600, mb: 2, letterSpacing: "-0.01em" }}>
-                  The Opportunity
+                <Typography variant="h5" sx={sectionTitleSx}>
+                  About Afkanerd
                 </Typography>
-                <Typography variant="body1" sx={{ color: "text.secondary", lineHeight: 1.7, mb: 2 }}>
-                  We are looking for a systems engineer to take over foundational infrastructure design for our core offline-first and decentralized communication projects (like RelaySMS). 
-                </Typography>
-                <Typography variant="body1" sx={{ color: "text.secondary", lineHeight: 1.7 }}>
-                  You will work directly on lower-level abstractions, protocol handling, and memory-efficient services designed to keep networks running smoothly even under heavily restricted connectivity or severe external censorship constraints.
-                </Typography>
-              </Box>
-
-              {/* Responsibilities */}
-              <Box>
-                <Typography variant="h5" sx={{ fontWeight: 600, mb: 2, letterSpacing: "-0.01em" }}>
-                  What you will do
-                </Typography>
-                <Stack component="ul" spacing={1.5} sx={{ pl: 2, color: "text.secondary", lineHeight: 1.6 }}>
-                  <li>Design, build, and audit high-performance network primitives and daemon services in Rust.</li>
-                  <li>Optimize low-bandwidth routing protocols to handle decentralized data delivery across fragmented local networks.</li>
-                  <li>Collaborate openly on GitHub—maintaining production-grade, clean, and highly readable code architectures.</li>
-                  <li>Work closely with security researchers to protect digital anonymity and cryptographic structures.</li>
+                <Stack spacing={2}>
+                  {job.about.map((p, i) => (
+                    <Typography key={i} variant="body1" sx={bodySx}>
+                      {p}
+                    </Typography>
+                  ))}
                 </Stack>
               </Box>
 
-              {/* Requirements */}
               <Box>
-                <Typography variant="h5" sx={{ fontWeight: 600, mb: 2, letterSpacing: "-0.01em" }}>
-                  What we look for
+                <Typography variant="h5" sx={sectionTitleSx}>
+                  The role
                 </Typography>
-                <Stack component="ul" spacing={1.5} sx={{ pl: 2, color: "text.secondary", lineHeight: 1.6 }}>
-                  <li>Deep knowledge of system-level paradigms, low-level networking concepts (TCP/UDP/Sockets), and concurrency frameworks.</li>
-                  <li>Strong open-source history or a demonstrable passion for showing, breaking, or explaining built architectures.</li>
-                  <li>Extreme personal autonomy. Because we operate without traditional product managers or strict timelines, you must be comfortable diagnosing errors and delivering fixes independently.</li>
+                <Stack spacing={2}>
+                  {job.role.map((p, i) => (
+                    <Typography key={i} variant="body1" sx={bodySx}>
+                      {p}
+                    </Typography>
+                  ))}
                 </Stack>
               </Box>
 
-              <hr style={{ border: "0", borderTop: "1px solid rgba(255,255,255,0.1)", margin: "1rem 0" }} />
+              <Box>
+                <Typography variant="h5" sx={sectionTitleSx}>
+                  What you&apos;ll do
+                </Typography>
+                <BulletList items={job.responsibilities} />
+              </Box>
 
-              {/* Application Instructions */}
-              <Box sx={{ p: 4, borderRadius: "8px", backgroundColor: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
-                <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, letterSpacing: "-0.01em" }}>
-                  How to Apply
+              <Box>
+                <Typography variant="h5" sx={sectionTitleSx}>
+                  What we&apos;re looking for
                 </Typography>
-                <Typography variant="body1" sx={{ color: "text.secondary", lineHeight: 1.7, mb: 3 }}>
-                  We don’t care about perfectly structured corporate resume templates. We care about what you’ve built, what you understand, and how you think.
+                <Stack spacing={3}>
+                  {job.requirements.map((group) => (
+                    <Box key={group.heading}>
+                      <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>
+                        {group.heading}
+                      </Typography>
+                      <BulletList items={group.items} />
+                    </Box>
+                  ))}
+                </Stack>
+              </Box>
+
+              <Box>
+                <Typography variant="h5" sx={sectionTitleSx}>
+                  What we offer
                 </Typography>
-                
-                <Typography variant="body1" sx={{ color: "text.secondary", lineHeight: 1.7, mb: 3 }}>
-                  Send an email to <Box component="span" sx={{ fontWeight: 600, color: "#fff", fontFamily: "monospace" }}>career@afkanerd.com</Box> with the subject line format: <Box component="span" sx={{ color: "primary.main", fontFamily: "monospace" }}>"Application: Senior Rust / Systems Engineer"</Box>. 
+                <BulletList items={job.offer} />
+              </Box>
+
+              <hr style={divider} />
+
+              {/* How to apply */}
+              <Box
+                sx={{
+                  p: 4,
+                  borderRadius: "2px",
+                  backgroundColor: "rgba(255,255,255,0.02)",
+                  border: "1px solid rgba(255,255,255,0.05)",
+                }}
+              >
+                <Typography variant="h5" sx={{ ...sectionTitleSx, fontWeight: 700 }}>
+                  How to apply
                 </Typography>
 
-                <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1, color: "#fff" }}>
-                  Please include:
+                <Typography variant="body1" sx={{ ...bodySx, mb: 3 }}>
+                  Send the following to{" "}
+                  <Box component="span" sx={{ fontWeight: 600, color: "#fff", fontFamily: "monospace" }}>
+                    {job.applyEmail}
+                  </Box>{" "}
+                  with the subject line{" "}
+                  <Box component="span" sx={{ color: "primary.main", fontFamily: "monospace" }}>
+                    &quot;{job.applySubject}&quot;
+                  </Box>
+                  :
                 </Typography>
-                <Stack component="ul" spacing={1} sx={{ pl: 2, color: "text.secondary", mb: 4 }}>
-                  <li>Links to your GitHub profile, portfolio, or individual public-facing source files you are proud of.</li>
-                  <li>A brief description of a hard engineering problem you solved recently and why you approached it the way you did.</li>
-                  <li>Your general timezone and preferred work cadence.</li>
+
+                <Stack
+                  component="ol"
+                  spacing={1}
+                  sx={{ pl: 2.5, m: 0, mb: 3, color: "text.secondary", lineHeight: 1.6 }}
+                >
+                  {job.applyInclude.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
                 </Stack>
 
-                <Button 
-                  variant="outlined" 
-                  href="mailto:career@afkanerd.com?subject=Application: Senior Rust / Systems Engineer"
-                  sx={{ 
-                    textTransform: "none", 
-                    borderColor: "rgba(255,255,255,0.2)", 
+                {job.applyNote && (
+                  <Typography variant="body1" sx={{ ...bodySx, mb: 3 }}>
+                    {job.applyNote}
+                  </Typography>
+                )}
+
+                {job.deadline && (
+                  <Typography variant="body1" sx={{ ...bodySx, mb: 3 }}>
+                    <Box component="strong" sx={{ color: "#fff" }}>
+                      Application deadline:
+                    </Box>{" "}
+                    {job.deadline}
+                  </Typography>
+                )}
+
+                <Button
+                  variant="outlined"
+                  href={mailto}
+                  sx={{
+                    textTransform: "none",
+                    borderColor: "rgba(255,255,255,0.2)",
                     color: "#fff",
-                    "&:hover": { borderColor: "#fff" }
+                    "&:hover": { borderColor: "#fff" },
                   }}
                 >
                   Launch Mail Client
                 </Button>
               </Box>
-
             </Stack>
           </Grid>
-
         </Grid>
       </Container>
+      <SiteFooter />
     </>
   );
 }

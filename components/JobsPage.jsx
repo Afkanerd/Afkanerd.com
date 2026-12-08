@@ -1,9 +1,11 @@
 "use client";
 
-import { Box, Container, Stack, Typography, Grid } from "@mui/material";
+import { Box, Container, Stack, Typography, Grid, Button } from "@mui/material";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "./SiteFooter";
 import { useI18n } from "@/components/i18n/I18nProvider";
+import Link from "next/link";
+import { openRoles } from "@/data/openRoles";
 
 export default function JobsPage() {
   const { t } = useI18n();
@@ -50,7 +52,7 @@ export default function JobsPage() {
         />
 
         <Grid container spacing={{ xs: 4, md: 8 }} py={6}>
-          <Grid item xs={12} md={4}>
+          <Grid size={{xs: 12, md: 4}}>
             <Typography
               variant="h6"
               sx={{ letterSpacing: "-0.01em", color: "text.secondary" }}
@@ -58,7 +60,7 @@ export default function JobsPage() {
               {t("careersPage.cultureTitle", "The Culture")}
             </Typography>
           </Grid>
-          <Grid item xs={12} md={8}>
+          <Grid size={{xs: 12, md: 8}}>
             <Stack spacing={5}>
               <Box>
                 <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>
@@ -93,7 +95,7 @@ export default function JobsPage() {
         />
 
         <Grid container spacing={{ xs: 4, md: 8 }} py={6}>
-          <Grid item xs={12} md={4}>
+          <Grid size={{xs: 12, md: 4}}>
             <Typography
               variant="h6"
               sx={{ letterSpacing: "-0.01em", color: "text.secondary" }}
@@ -101,34 +103,30 @@ export default function JobsPage() {
               {t("careersPage.openRolesTitle", "Open Roles")}
             </Typography>
           </Grid>
-          <Grid item xs={12} md={8}>
+          <Grid size={{xs: 12, md: 8}}>
             {/* ACTIVE LISTINGS */}
-            {/* <Stack spacing={6}>
+            <Stack spacing={6}>
               
               <Box>
                 <Typography variant="overline" sx={{ color: "text.secondary", fontWeight: 700, letterSpacing: "0.1em" }}>
                   Engineering
                 </Typography>
                 <Stack spacing={3} mt={2}>
-                  <Box sx={{ display: "flex", justifyContent: "between", alignItems: "flex-start", flexDirection: { xs: "column", sm: "row" }, gap: 2 }}>
-                    <Box sx={{ flexGrow: 1 }}>
-                      <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>Senior Rust / Systems Engineer</Typography>
-                      <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5 }}>Remote (Africa / Europe Timezones) · Full-Time</Typography>
-                    </Box>
-                    <Button variant="outlined" size="small" sx={{ textTransform: "none", borderColor: "rgba(255,255,255,0.2)", color: "#fff" }}>Apply</Button>
-                  </Box>
-                  
-                  <Box sx={{ display: "flex", justifyContent: "between", alignItems: "flex-start", flexDirection: { xs: "column", sm: "row" }, gap: 2 }}>
-                    <Box sx={{ flexGrow: 1 }}>
-                      <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>Full-Stack Engineer (Next.js & Go)</Typography>
-                      <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5 }}>Remote · Full-Time</Typography>
-                    </Box>
-                    <Button variant="outlined" size="small" sx={{ textTransform: "none", borderColor: "rgba(255,255,255,0.2)", color: "#fff" }}>Apply</Button>
-                  </Box>
+                  {openRoles
+                    .filter((role) => role.department === "Engineering")
+                    .map((role) => (
+                      <Box key={role.slug} sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexDirection: { xs: "column", sm: "row" }, gap: 2 }}>
+                        <Box sx={{ flexGrow: 1 }}>
+                          <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>{role.title}</Typography>
+                          <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5 }}>{role.listingMeta}</Typography>
+                        </Box>
+                        <Button component={Link} href={`/careers/${role.slug}`} variant="outlined" size="small" sx={{ textTransform: "none", borderColor: "rgba(255,255,255,0.2)", color: "#fff", flexShrink: 0 }}>Job Details</Button>
+                      </Box>
+                    ))}
                 </Stack>
               </Box>
 
-              <Box>
+              {/* <Box>
                 <Typography variant="overline" sx={{ color: "text.secondary", fontWeight: 700, letterSpacing: "0.1em" }}>
                   Security & Infrastructure
                 </Typography>
@@ -141,13 +139,13 @@ export default function JobsPage() {
                     <Button variant="outlined" size="small" sx={{ textTransform: "none", borderColor: "rgba(255,255,255,0.2)", color: "#fff" }}>Apply</Button>
                   </Box>
                 </Stack>
-              </Box>
+              </Box> */}
 
-            </Stack> */}
+            </Stack>
 
             {/* COMMENTED OUT FALLBACK SECTION (Swap this in when no jobs are available) */}
 
-            <Stack spacing={3}>
+            {/* <Stack spacing={3}>
               <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                 {t("careersPage.fallbackTitle", "Let us hear from you.")}
               </Typography>
@@ -167,7 +165,7 @@ export default function JobsPage() {
                 </Box>
                 {"."}
               </Typography>
-            </Stack>
+            </Stack> */}
           </Grid>
         </Grid>
       </Container>

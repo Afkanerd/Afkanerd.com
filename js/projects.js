@@ -4,7 +4,7 @@ import { Box, Container, Stack, Typography, Link } from "@mui/material";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import { useI18n } from "@/components/i18n/I18nProvider";
-import SWOBLogo from "../images/SWOB.png";
+import SWOBLogo from "@/public/images/swob.png";
 import SiteFooter from "@/components/SiteFooter";
 
 const fadedLineVertical = {
