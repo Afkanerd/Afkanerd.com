@@ -34,6 +34,16 @@ jobs:
         run: |
           yarn build
 
+      - name: Clean remote target directory
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            set -e
+            find "${{ secrets.BUILD_PATH }}" -mindepth 1 -delete
+
       - name: Securely Copy Artifacts to Server
         uses: appleboy/scp-action@master
         with:
